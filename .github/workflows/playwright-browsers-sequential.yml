@@ -76,7 +76,7 @@ jobs:
         with:
           allure-endpoint: https://demo.testops.cloud
           allure-token: ${{ secrets.DEMO_ALLURE_TOKEN }}
-          allure-project-id: 5525
+          allure-project-id: 5558
 
       - name: Run Playwright tests (chromium)
         run: |
