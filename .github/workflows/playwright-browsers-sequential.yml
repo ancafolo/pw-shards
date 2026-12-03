@@ -40,6 +40,7 @@ permissions:
   contents: read
 
 env:
+  ALLURE_GIT_FLOW: true
   ALLURE_RESULTS: "allure-results"
   ALLURE_JOB_RUN_ID: ${{ github.event.inputs.ALLURE_JOB_RUN_ID }}
   NODE_VERSION: '24'
@@ -89,6 +90,7 @@ jobs:
           RUNNER_SHARD_ID: chromium
           TESTS_SUCCESS: ${{ github.event.inputs.TESTS_SUCCESS }}
           TESTS_TYPE: ${{ github.event.inputs.TESTS_TYPE }}
+
 
       - name: Pause before non-chromium run
         run: sleep 2
