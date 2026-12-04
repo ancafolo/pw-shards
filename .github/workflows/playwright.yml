@@ -48,6 +48,7 @@ env:
   NODE_VERSION: '24'
   ALLURE_LAUNCH_NAME: "${{ github.workflow }} #${{ github.run_number }} (${{ github.ref_name }})"
   ALLURE_LAUNCH_TAGS: "github, playwright, ${{ github.ref_name }}"
+  ALLURE_GIT_FLOW: true
 
 jobs:
   setup:
@@ -114,5 +115,5 @@ jobs:
           RUNNER_SHARD_ID: ${{ matrix.shard }}
           TESTS_SUCCESS: ${{ github.event.inputs.TESTS_SUCCESS }}
           TESTS_TYPE: ${{ github.event.inputs.TESTS_TYPE }}
-          ALLURE_GIT_FLOW: true
+          
 
