@@ -111,5 +111,6 @@ jobs:
           RUNNER_SHARD_ID: ${{ matrix.shard }}
           TESTS_SUCCESS: ${{ github.event.inputs.TESTS_SUCCESS }}
           TESTS_TYPE: ${{ github.event.inputs.TESTS_TYPE }}
+          TEST_REPO: ${{ github.repository }}
 
 
