@@ -1,6 +1,9 @@
 name: Playwright Tests (Matrix Shards)
 
 on:
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       TESTS_TYPE:
@@ -45,7 +48,7 @@ env:
   NODE_VERSION: '24'
   ALLURE_LAUNCH_NAME: "${{ github.workflow }} #${{ github.run_number }} (${{ github.ref_name }})"
   ALLURE_LAUNCH_TAGS: "github, playwright, ${{ github.ref_name }}"
-
+  ALLURE_GIT_FLOW: true
 
 jobs:
   setup:
@@ -112,5 +115,5 @@ jobs:
           TESTS_SUCCESS: ${{ github.event.inputs.TESTS_SUCCESS }}
           TESTS_TYPE: ${{ github.event.inputs.TESTS_TYPE }}
           TEST_REPO: ${{ github.repository }}
-          ALLURE_GIT_FLOW: true
+
 
