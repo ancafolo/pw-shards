@@ -53,10 +53,6 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    container:
-      image: mcr.microsoft.com/playwright:v1.48.2-noble
-    env:
-      HOME: /root
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
@@ -73,8 +69,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
-      - name: Install Playwright system dependencies (no browsers)
-        run: pnpm exec playwright install-deps
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: Install and configure allurectl
         uses: allure-framework/setup-allurectl@v1.0.3
@@ -83,11 +79,15 @@ jobs:
           allure-token: ${{ secrets.DEMO_ALLURE_TOKEN }}
           allure-project-id: 5558
 
+      - name: Debug git state
+        run: |
+          git rev-parse HEAD
+          git rev-parse --abbrev-ref HEAD
+
       - name: Run Playwright tests
         run: |
           export ALLURE_LAUNCH_NAME="$(date "+%Y%m%d%H%M%S") set: ${TESTS_TYPE} success: ${TESTS_SUCCESS} playwright tests"
-          git --version
-          allurectl watch --git-flow -- pnpm exec playwright test ${TESTS_TYPE} \
+          allurectl watch -- pnpm exec playwright test ${TESTS_TYPE} \
             --reporter=allure-playwright
           printenv | grep ALLURE_
         env:
