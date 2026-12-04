@@ -1,4 +1,4 @@
-name: Playwright Tests (Matrix Shards)
+name: Playwright Tests
 
 on:
   pull_request:
@@ -44,33 +44,15 @@ permissions:
 env:
   ALLURE_RESULTS: "allure-results"
   ALLURE_JOB_RUN_ID: ${{ github.event.inputs.ALLURE_JOB_RUN_ID }}
-  TOTAL_SHARDS: 2
   NODE_VERSION: '24'
   ALLURE_LAUNCH_NAME: "${{ github.workflow }} #${{ github.run_number }} (${{ github.ref_name }})"
   ALLURE_LAUNCH_TAGS: "github, playwright, ${{ github.ref_name }}"
   ALLURE_GIT_FLOW: true
 
 jobs:
-  setup:
-    runs-on: ubuntu-latest
-    outputs:
-      shards: ${{ steps.shards.outputs.shards }}
-      count: ${{ steps.shards.outputs.count }}
-    steps:
-      - id: shards
-        run: |
-          COUNT=${{ env.TOTAL_SHARDS }}
-          python3 -c "import json; print('shards=' + json.dumps(list(range(1, $COUNT + 1))))" >> $GITHUB_OUTPUT
-          echo "count=$COUNT" >> $GITHUB_OUTPUT
-
   test:
-    needs: [setup]
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: ${{ fromJson(needs.setup.outputs.shards) }}
     container:
       image: mcr.microsoft.com/playwright:v1.48.2-noble
     env:
@@ -101,19 +83,15 @@ jobs:
           allure-token: ${{ secrets.DEMO_ALLURE_TOKEN }}
           allure-project-id: 5558
 
-      - name: Run Playwright tests (shard ${{ matrix.shard }}/${{ needs.setup.outputs.count }})
+      - name: Run Playwright tests
         run: |
-          export ALLURE_LAUNCH_NAME="$(date "+%Y%m%d%H%M%S") set: ${TESTS_TYPE} success: ${TESTS_SUCCESS} playwright tests matrix on shards"
+          export ALLURE_LAUNCH_NAME="$(date "+%Y%m%d%H%M%S") set: ${TESTS_TYPE} success: ${TESTS_SUCCESS} playwright tests"
           allurectl watch -- pnpm exec playwright test ${TESTS_TYPE} \
-            --shard=${{ matrix.shard }}/${{ needs.setup.outputs.count }} \
             --reporter=allure-playwright
           printenv | grep ALLURE_
         env:
           ALLURE_RESULTS: ${{ env.ALLURE_RESULTS }}
           ALLURE_JOB_RUN_ID: ${{ github.event.inputs.ALLURE_JOB_RUN_ID }}
           ALLURE_LAUNCH_TAGS: "branch:${{ github.ref_name }},event:${{ github.event_name }}"
-          RUNNER_SHARD_ID: ${{ matrix.shard }}
           TESTS_SUCCESS: ${{ github.event.inputs.TESTS_SUCCESS }}
           TESTS_TYPE: ${{ github.event.inputs.TESTS_TYPE }}
-          
-
