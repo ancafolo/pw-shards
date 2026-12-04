@@ -43,6 +43,8 @@ env:
   ALLURE_JOB_RUN_ID: ${{ github.event.inputs.ALLURE_JOB_RUN_ID }}
   TOTAL_SHARDS: 2
   NODE_VERSION: '24'
+  ALLURE_LAUNCH_NAME: "${{ github.workflow }} #${{ github.run_number }} (${{ github.ref_name }})"
+  ALLURE_LAUNCH_TAGS: "github, playwright, ${{ github.ref_name }}"
   ALLURE_GIT_FLOW: true
 
 jobs:
