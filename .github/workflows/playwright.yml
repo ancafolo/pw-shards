@@ -1,9 +1,9 @@
 name: Playwright Tests (Matrix Shards)
 
 on:
-  pull_request:
-    branches:
-      - main
+  # pull_request:
+  #   branches:
+  #     - main
   workflow_dispatch:
     inputs:
       TESTS_TYPE:
@@ -16,7 +16,7 @@ on:
           - test/unit-many/
           - test/unit/
           - test/
-        default: test/unit/
+        default: test/poco/
       TESTS_SUCCESS:
         description: "Decide if tests would fail or not"
         required: true
@@ -26,7 +26,7 @@ on:
           - random
           - broken
           - never
-        default: always
+        default: random
       ALLURE_JOB_RUN_ID:
         description: "ALLURE_JOB_RUN_ID service parameter. Leave blank."
         required: false
@@ -107,6 +107,7 @@ jobs:
           allurectl watch -- pnpm exec playwright test ${TESTS_TYPE} \
             --shard=${{ matrix.shard }}/${{ needs.setup.outputs.count }} \
             --reporter=allure-playwright
+          printenv | grep ALLURE_
         env:
           ALLURE_RESULTS: ${{ env.ALLURE_RESULTS }}
           ALLURE_JOB_RUN_ID: ${{ github.event.inputs.ALLURE_JOB_RUN_ID }}
