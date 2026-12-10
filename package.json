@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "test": "playwright test",
-    "test:poco": "allure run -- playwright test --project=poco",
+    "test:poco": "allure run -- playwright test test/poco/",
     "report:open": "allure open allure-report"
   },
   "keywords": [],
