@@ -13,10 +13,4 @@ export default defineConfig({
       },
     }],
   ],
-  projects: [
-    {
-      name: "poco",
-      testDir: "test/poco",
-    },
-  ],
 });
