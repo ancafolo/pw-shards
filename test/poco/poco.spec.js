@@ -1125,3 +1125,21 @@ test("Assert a tuple poco 100 001", async () => {
   await assertStep("Assert 123 versus 123", "ODD");
 });
 
+
+test("Log in with valid email and password @allure.id:85413", async () => {
+  await setup({ layer: "web", owner: "john", feature: "authentication" });
+  await allure.feature("authentication");
+  await allure.story("Login");
+  await allure.tags("e2e", "smoke");
+  await allure.label("tracker", "AD-1");
+  await allure.label("microservice", "auth");
+  await allure.step("Open the login page", async () => {
+    await assertStep("Login form is displayed", "ODD");
+  });
+  await allure.step('Enter a valid email and password, click "Log in"', async () => {
+    await assertStep("Account home page opens", "EVEN");
+  });
+  await allure.step("Refresh the page", async () => {
+    await assertStep("User stays logged in", "ODD");
+  });
+});
