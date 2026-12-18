@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "allure-testops-mcp": {
+      "type": "http",
+      "url": "https://demo.testops.cloud//api/mcp",
+      "headers": { "Authorization": "Api-Token ${TESTOPS_TOKEN}" }
+    }
+  }
+}
